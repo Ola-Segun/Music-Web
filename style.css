@@ -1,0 +1,245 @@
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
+    background-image: linear-gradient(#EEFEDA, #E8FEFF);
+    height: 100vh;
+}
+
+.grid{
+    display: grid;
+}
+
+.flex{
+    display: flex;
+}
+
+.container{
+    width: 100vw;
+    height: 70vh;
+    user-select: none;
+}
+
+.page_title{
+    justify-self: center;
+    align-self: center;
+}
+
+.player_container{
+    width: 40%;
+    min-width: 500px;
+    height: 200px;
+    justify-self: center;
+    align-self: center;
+    display: grid;
+    grid-template-columns: 1.5fr 3fr;
+    align-items: center;
+    justify-items: center;
+    position: relative;
+    z-index: 2;
+    padding: 0 2%;
+}
+
+.music_image{
+    width: 90%;
+    min-width: 100px;
+    border-radius: 50%;
+    animation: rotate 7s linear infinite;
+
+    animation-play-state: paused;
+
+    box-shadow: 0px 0px 5px #00000038;
+}
+
+.music_image.playing{
+    animation-play-state: running;
+}
+
+
+@keyframes rotate {
+    from{
+        transform: rotate(0deg);
+    }
+    to{
+        transform: rotate(360deg);
+    }
+}
+
+.music_controls{
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: end;
+    width: 100%;
+    justify-items: center;
+    top: 25px;
+    right: -6px;
+    position: relative;
+}
+
+.btn{
+    display: none;
+}
+
+.btn.active{
+    display: inline;
+}
+
+
+.control_base{
+    display: grid;
+    height: 110px;
+    width: 100%;
+    background: #fff;
+    position: absolute;
+    box-shadow: 6px 10px 15px #00000038;
+    border-radius: 30px;
+    z-index: -1;
+    align-items: center;
+    justify-items: center;
+    top: 98px;
+}
+
+.progress{
+    display: grid;
+    position: absolute;
+    margin-right: 15px;
+    width: 61%;
+    height: 50px;
+    background-color: #2D264B;
+    border-radius: 30px;
+    z-index: -1;
+    /* opacity: 0; */
+    justify-self: end;
+    box-shadow: 6px 10px 15px #00000038;
+    transform: translateY(60%);
+    transition: .5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.progress.playing{
+    display: grid;
+    /* z-index: 5;
+    opacity: 1; */
+    transform: translateY(-75%);
+}
+
+.progress_space{
+    width: 85%;
+    height: 7px;
+    border-radius: 7px;
+    padding: 0 1px 0 1px;
+    background: #fff;
+    justify-self: center;
+    align-self: center;
+    display: grid;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.progress_space:hover{
+    scale: 1.02;
+}
+
+.filler{
+    min-width: 4px;
+    width: 4px;
+    height: 5px;
+    background-color: #2D264B;
+    align-self: center;
+    border-radius: 5px;
+    transition: .2s ease-in-out;
+}
+
+.music_info{
+    margin-top: 10px;
+    display: grid;
+    width: 61%;
+    justify-self: end;
+}
+
+.info_coll{
+    display: flex;
+    justify-content: space-between;
+    margin-right: 20px;
+    font-weight: 600;
+    border-top: #2D264B dashed 1px;
+    padding-top: 5px;
+}
+
+.music_info .music_name{
+    font-weight: bold;
+    color: #393060;
+}
+
+.music_info .music_currentTime{
+    font-size: small;
+    width: fit-content;
+    letter-spacing: 1px;
+    padding: 2px 4px 2px 6px;
+    border-radius: 20px;
+    background-color: #2d264b63;
+    box-shadow: 3px 6px 7px #00000000;
+    transition: .1s ease;
+    opacity: .5;
+    transition: .3s;
+}
+
+.music_info .music_currentTime.active{
+    letter-spacing: 2px;
+    color: #fff;
+    padding: 2px 4px 2px 6px;
+    border-radius: 20px;
+    background-color: #2D264B;
+    box-shadow: 3px 6px 7px #00000063;
+    opacity: 1;
+}
+
+.extra_controls{
+    margin-left: 36px;
+    justify-self: center;
+    align-self: baseline;
+    width: 100%;
+    justify-content: left;
+    gap: 30px;
+}
+
+.extra_controls:nth-child(1),
+.extra_controls:nth-child(2){
+    cursor: pointer;
+}
+
+.previous,
+.play,
+.pause,
+.next{
+    transition: .1s ease;
+}
+
+@keyframes ppAnimation {
+    0%{
+        scale: 0.4;
+    }
+    100%{
+        scale: 1;
+    }
+}
+
+.play:active,
+.pause:active{
+    animation: ppAnimation .2s ease ;
+}
+
+.previous:active,
+.next:active{
+    scale: 0.8;
+}
+
+.previous:hover,
+.play:hover,
+.pause:hover,
+.next:hover{
+    scale: 1.02;
+}
